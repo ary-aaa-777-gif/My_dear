@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Little Memory</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="desktop">
+  <!-- The ONLY desktop icon -->
+  <button class="icon" id="folder-icon" aria-label="For You">
+    <svg viewBox="0 0 48 48" width="48" height="48"><path d="M4 12h15l4 4h21v26H4z" fill="#e8b73b"/><path d="M4 18h40v24H4z" fill="#f8d56b"/><path d="M4 18h40v3H4z" fill="#fff3b8" opacity=".7"/></svg>
+    <span>For You ❤️</span>
+  </button>
+
+  <!-- EXPLORER -->
+  <section class="win" id="w-explorer" data-title="For You ❤️" hidden>
+    <header class="titlebar"><span class="t-ico">📁</span><span class="t-text">For You ❤️</span>
+      <div class="ctl"><button data-act="min" aria-label="Minimize">_</button><button data-act="max" aria-label="Maximize">□</button><button data-act="close" class="x" aria-label="Close">✕</button></div></header>
+    <div class="toolbar">
+      <button disabled>◀ Back</button><button disabled>▲ Up</button>
+      <button id="open-sel" disabled>Open</button>
+    </div>
+    <div class="address"><label>Address</label><div class="addr-box">C:\For You ❤️</div></div>
+    <div class="filearea" id="explorer-area">
+      <button class="file" id="file-icon">
+        <svg viewBox="0 0 48 48" width="40" height="40"><path d="M10 4h20l10 10v30H10z" fill="#fff" stroke="#6a7a96" stroke-width="2"/><path d="M30 4v10h10" fill="#dfe6f3" stroke="#6a7a96" stroke-width="2"/><g stroke="#4a6fb5" stroke-width="2"><path d="M15 22h20M15 28h20M15 34h14"/></g></svg>
+        <span>A Little Memory.txt</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- NOTEPAD -->
+  <section class="win" id="w-notepad" data-title="A Little Memory.txt - Notepad" hidden>
+    <header class="titlebar"><span class="t-ico">📄</span><span class="t-text">A Little Memory.txt - Notepad</span>
+      <div class="ctl"><button data-act="min" aria-label="Minimize">_</button><button data-act="max" aria-label="Maximize">□</button><button data-act="close" class="x" aria-label="Close">✕</button></div></header>
+    <article id="letter" dir="rtl" lang="fa"></article>
+  </section>
+
+  <!-- MEDIA PLAYER -->
+  <section class="win" id="w-player" data-title="Windows Media Player" hidden>
+    <header class="titlebar"><span class="t-ico">▶</span><span class="t-text">Windows Media Player</span>
+      <div class="ctl"><button data-act="min" aria-label="Minimize">_</button><button data-act="max" aria-label="Maximize">□</button><button data-act="close" class="x" aria-label="Close">✕</button></div></header>
+    <div class="wmp">
+      <div class="wmp-screen"><div class="wmp-info"><b id="trk-title">Guitar Recording</b><small id="trk-file">2_144337293004060372.ogg</small></div></div>
+      <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Progress">
+      <div class="wmp-bar">
+        <button id="btn-play" aria-label="Play">▶</button>
+        <button id="btn-pause" aria-label="Pause">❚❚</button>
+        <span class="time"><span id="t-cur">0:00</span> / <span id="t-dur">0:00</span></span>
+        <span class="vol"><span aria-hidden="true">🔊</span><input type="range" id="vol" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"></span>
+      </div>
+      <audio id="audio" preload="metadata" src="2_144337293004060372.ogg"></audio>
+    </div>
+  </section>
+</main>
+
+<div id="startmenu" hidden><button id="sm-folder"><span>📁</span> For You ❤️</button>
+  <button id="sm-player"><span>▶</span> Windows Media Player</button></div>
+<footer id="taskbar">
+  <button id="start"><i></i><b>start</b></button>
+  <div id="tasks"></div>
+  <div id="tray"><span id="clock">12:00 AM</span></div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
